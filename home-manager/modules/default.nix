@@ -4,6 +4,5 @@
     ./git.nix
     ./starship.nix
     ./zsh.nix
-    ./nvidia.nix
   ];
 }
