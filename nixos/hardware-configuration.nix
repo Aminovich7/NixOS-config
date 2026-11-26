@@ -10,7 +10,7 @@
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "ahci" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
+  boot.kernelModules = [ "kvm-amd" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "i2c-nvidia_gpu" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
@@ -35,18 +35,13 @@
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.opengl = {
     enable = true;
-    driSupport = true;
     driSupport32Bit = true;
     extraPackages = with pkgs; [ nvidia-vaapi-driver ];
   };
-
-  boot.kernelModules = [
-    "nvidia"
-    "nvidia_modeset"
-    "nvidia_uvm"
-    "nvidia_drm"
-    "i2c-nvidia_gpu"
-  ];
+#
+#   boot.kernelModules = [
+#
+#   ];
 
   hardware.nvidia = {
     # Modesetting is required.
@@ -73,4 +68,9 @@
 
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
+  # {
+  #   hardware.graphics.enable = true;
+  #   services.xserver.videoDrivers = [ "nvidia" ];
+  #   hardware.nvidia.open = true;  # see the note above
+  # }
 }
