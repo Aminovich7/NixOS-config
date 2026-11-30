@@ -80,6 +80,7 @@
     vim
     fractal
     home-manager
+    gnome-extension-manager
   ];
 
 
